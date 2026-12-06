@@ -1,5 +1,6 @@
 package subApGenFT;
 
+import utilidades.Constantes;
 import utilidades.GestorConfiguracion;
 
 import java.io.BufferedWriter;
@@ -8,18 +9,19 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
+
 
 public class GeneradorFicheros {
 
     private final Path ruta;
-    private final String nombre;
     private final int numeroTransferencias;
     private final String delimitador;
 
     public GeneradorFicheros(String ruta, String nombre, int numeroTrasnferencias, GestorConfiguracion gestorConfiguracion){
-        this.ruta = Path.of(ruta);
-        this.nombre = nombre;
+        Path rutaDirectorio = Path.of(ruta);
+        this.ruta = rutaDirectorio.resolve(nombre);
         this.numeroTransferencias = numeroTrasnferencias;
         this.delimitador = gestorConfiguracion.getValor("delimitador");
     }
@@ -51,18 +53,22 @@ public class GeneradorFicheros {
 
         StringBuilder linea = new StringBuilder();
 
-        linea.append(ThreadLocalRandom.current().nextInt(1,3));
+        linea.append(ThreadLocalRandom.current().nextInt(Constantes.PRIMER_NUMERO_TRANSFERENCIA_MIN,Constantes.PRIMER_NUMERO_TRANSFERENCIA_MAX+1));
         // ThreadLocalRandom.current().nextInt() permite generar un numero aleatorio aislado al hilo actual.
         linea.append(ThreadLocalRandom.current().nextInt(10000000,99999999+1));
         linea.append(delimitador);
-        linea.append(ThreadLocalRandom.current().nextInt(150000,300001)/100);
 
-        return String.valueOf(linea);
+        int centimos = ThreadLocalRandom.current().nextInt(Constantes.IMPORTE_NOMINA_MIN, Constantes.IMPORTE_NOMINA_MAX + 1);
+        double importe = (double) centimos / 100;
+        linea.append(String.format(Locale.US,"%.2f", importe));
+        // Formatear importe para que siempre muestre los dos decimales. Se usa Locale.US para que se use "." en vez de "," para separar los decimales.
+
+        return linea.toString();
     }
 
     private void esperar(){
         try{
-            Thread.sleep(10);
+            Thread.sleep(Constantes.ESPERA_GENERACION_TRANSFERENCIAS);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
