@@ -5,21 +5,37 @@ import utilidades.GestorConfiguracion;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-
+/*
+ * Clase encargada de crear el fichero de transferencias (csv) protegiéndolo con un fichero de
+ * bloqueo mientras se escribe.
+ * Parámetros del constructor: ruta del directorio, nombre del fichero, número de transferencias a generar y la configuración
+ * (delimitador y nombre del fichero de bloqueo).
+ * Salidas: ninguna (a parte de la creación del fichero).
+ */
 public class GeneradorFicheros {
+
+    private static final Logger LOGGER = Logger.getLogger(GeneradorFicheros.class.getName());
 
     private final Path rutaFicheroTransferencias;
     private final Path rutaFicheroBloqueo;
     private final int numeroTransferencias;
     private final String delimitador;
 
+    /*
+     * Constructor de la clase.
+     * Parámetros: parametros (ruta, nombre, cantidad y configuración).
+     * Devuelve: nada.
+     */
     public GeneradorFicheros(String ruta, String nombre, int numeroTrasnferencias, GestorConfiguracion gestorConfiguracion){
         Path rutaDirectorio = Path.of(ruta);
         this.rutaFicheroTransferencias = rutaDirectorio.resolve(nombre);
@@ -28,6 +44,12 @@ public class GeneradorFicheros {
         this.delimitador = gestorConfiguracion.getValor("delimitador");
     }
 
+    /*
+     * Genera el fichero de transferencias solo si no existe. Crea el bloqueo
+     * justo antes de empezar y lo elimina al terminar.
+     * Parámetros: ninguno.
+     * Devuelve: true si se ha generado el fichero; false si ya existía.
+     */
     public boolean generarArchivoTransferencias() throws IOException {
 
         if(Files.exists(rutaFicheroTransferencias)){
@@ -35,6 +57,7 @@ public class GeneradorFicheros {
         }
 
         Files.createFile(rutaFicheroBloqueo); // Crear fichero de bloqueo.
+        LOGGER.info("Fichero de bloque creado");
 
         try(BufferedWriter escritor = Files.newBufferedWriter(rutaFicheroTransferencias, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)){
             // Files.newBufferedWriter() permite crear un archivo con codificación UTF_8 con la opción de apertura de archivo StandardOpenOption.CREATE_NEW, creando el archivo solo si no existe.
@@ -48,12 +71,17 @@ public class GeneradorFicheros {
         } catch (IOException e) {
         throw new IOException("No se ha podido crear el fichero con las trasnferencias");
         } finally {
-           // Files.delete(rutaFicheroBloqueo);
+            Files.delete(rutaFicheroBloqueo);
         }
 
         return true;
     }
 
+    /*
+     * Crea una transferencia usando el delimitador parametrizable y generando aleatoriamente un número de cuenta e importe.
+     * Parámetros: ninguno.
+     * Devuelve: un String con el valor de la transferencia.
+     */
     private String generarLinea(){
 
         StringBuilder linea = new StringBuilder();
@@ -71,11 +99,16 @@ public class GeneradorFicheros {
         return linea.toString();
     }
 
+    /*
+     * Espera 10 ms entre la generación de una transferencia y la siguiente.
+     * Parámetros: ninguno.
+     * Devuelve: nada.
+     */
     private void esperar(){
         try{
             Thread.sleep(Constantes.ESPERA_GENERACION_TRANSFERENCIAS);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            LOGGER.log(Level.SEVERE, "Generación de transferencias interrumpida.",e);
         }
     }
 }
