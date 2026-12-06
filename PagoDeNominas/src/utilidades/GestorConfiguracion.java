@@ -17,7 +17,7 @@ import java.util.Properties;
 
 public class GestorConfiguracion {
 
-    private final static String RUTARECURSO = "./transferencias.properties";
+    private final static String RUTARECURSO = "./PagoDeNominas/src/transferencias.properties";
     private final Properties properties = new Properties();
 
 
