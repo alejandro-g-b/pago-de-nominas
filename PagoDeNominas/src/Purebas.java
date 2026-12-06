@@ -9,7 +9,7 @@ public class Purebas {
     public static void main(String[] args) {
         String ruta = "C:\\Users\\aleja\\Documents\\PSP_PagoDeNominas\\PagoDeNominas\\src";
         String nombre = "transferencias_prueba.csv";
-        int numTransferencias = 5;
+        int numTransferencias = 10;
 
         try {
             GestorConfiguracion config = new GestorConfiguracion();

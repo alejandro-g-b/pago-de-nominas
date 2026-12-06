@@ -34,7 +34,7 @@ public class GeneradorFicheros {
             return false;
         }
 
-        generarArchivoBloqueo();
+        Files.createFile(rutaFicheroBloqueo); // Crear fichero de bloqueo.
 
         try(BufferedWriter escritor = Files.newBufferedWriter(rutaFicheroTransferencias, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)){
             // Files.newBufferedWriter() permite crear un archivo con codificación UTF_8 con la opción de apertura de archivo StandardOpenOption.CREATE_NEW, creando el archivo solo si no existe.
@@ -48,14 +48,10 @@ public class GeneradorFicheros {
         } catch (IOException e) {
         throw new IOException("No se ha podido crear el fichero con las trasnferencias");
         } finally {
-            Files.delete(rutaFicheroBloqueo);
+           // Files.delete(rutaFicheroBloqueo);
         }
 
         return true;
-    }
-
-    public void generarArchivoBloqueo() throws IOException {
-        Files.createFile(rutaFicheroBloqueo);
     }
 
     private String generarLinea(){
