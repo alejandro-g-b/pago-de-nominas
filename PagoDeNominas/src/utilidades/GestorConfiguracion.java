@@ -12,7 +12,7 @@ import java.util.Properties;
 /*
     * Clase encargada de cargar y leer las propiedades del archivo de configuración "transferencias.properties".
     * Parámetros: ninguno en el constructor.
-    * Devuelve: valores de configuración o excepciones.
+    * Devuelve: valores de la configuración o excepciones.
  */
 
 public class GestorConfiguracion {
