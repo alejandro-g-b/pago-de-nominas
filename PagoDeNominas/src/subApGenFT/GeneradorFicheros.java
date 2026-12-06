@@ -15,22 +15,28 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class GeneradorFicheros {
 
-    private final Path ruta;
+    private final Path rutaFicheroTransferencias;
+    private final Path rutaFicheroBloqueo;
     private final int numeroTransferencias;
     private final String delimitador;
 
     public GeneradorFicheros(String ruta, String nombre, int numeroTrasnferencias, GestorConfiguracion gestorConfiguracion){
         Path rutaDirectorio = Path.of(ruta);
-        this.ruta = rutaDirectorio.resolve(nombre);
+        this.rutaFicheroTransferencias = rutaDirectorio.resolve(nombre);
+        this.rutaFicheroBloqueo = rutaDirectorio.resolve(gestorConfiguracion.getValor("nombreArchivoBloqueo"));
         this.numeroTransferencias = numeroTrasnferencias;
         this.delimitador = gestorConfiguracion.getValor("delimitador");
     }
 
-    public boolean generarArchivoTransferencias(){
-        if(Files.exists(ruta)){
+    public boolean generarArchivoTransferencias() throws IOException {
+
+        if(Files.exists(rutaFicheroTransferencias)){
             return false;
         }
-        try(BufferedWriter escritor = Files.newBufferedWriter(ruta, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)){
+
+        generarArchivoBloqueo();
+
+        try(BufferedWriter escritor = Files.newBufferedWriter(rutaFicheroTransferencias, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)){
             // Files.newBufferedWriter() permite crear un archivo con codificación UTF_8 con la opción de apertura de archivo StandardOpenOption.CREATE_NEW, creando el archivo solo si no existe.
 
             for(int i = 0; i < numeroTransferencias; i++){
@@ -40,13 +46,16 @@ public class GeneradorFicheros {
             }
 
         } catch (IOException e) {
-        throw new RuntimeException(e);
-    }
+        throw new IOException("No se ha podido crear el fichero con las trasnferencias");
+        } finally {
+            Files.delete(rutaFicheroBloqueo);
+        }
+
         return true;
     }
 
-    public void generarArchivoBloqueo(){
-
+    public void generarArchivoBloqueo() throws IOException {
+        Files.createFile(rutaFicheroBloqueo);
     }
 
     private String generarLinea(){
