@@ -25,4 +25,8 @@ public class Transferencia {
         return numeroCuenta + delimitador + String.format(Locale.US,"%.2f", importe);
         //Se formatea el importe a deducir para que aparezca siempre con dos decimales al escribir en fichero.
    }
+
+   public double getImporte(){
+        return this.importe;
+   }
 }

@@ -8,7 +8,7 @@ public class CuentaEmpresa {
         this.saldoCuenta = saldoCuenta;
     }
 
-    public boolean realizarPago(int sueldo){
+    public synchronized boolean realizarPago(int sueldo){
         if(this.saldoCuenta >= sueldo){
             this.saldoCuenta -= sueldo;
             return true;
@@ -16,7 +16,7 @@ public class CuentaEmpresa {
         return false;
     }
 
-    public int saldoCuenta(){
+    public synchronized int saldoCuenta(){
         return this.saldoCuenta;
     }
 }

@@ -9,4 +9,6 @@ public class Constantes {
     public static final int ESPERA_GENERACION_FICHERO_TRANSFERENCIAS_MIN = 1000; // En milisegundos.
     public static final int ESPERA_GENERACION_FICHERO_TRANSFERENCIAS_MAX = 5000; // En milisegundos.
     public static final int PORCENTAJE_FALLO_CREAR_FICHERO = 30;
+
+    public static final int ESPERA_TRANSFERENCIA_INTERNA = 1000; // En milisegundos.
 }
