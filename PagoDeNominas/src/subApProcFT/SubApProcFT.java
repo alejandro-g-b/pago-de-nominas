@@ -24,7 +24,7 @@ public class SubApProcFT {
     private static final Logger LOGGER = Logger.getLogger(SubApGenFT.class.getName());
 
     public static void main(String[] args){
-        ejecutar(args);
+        System.exit(ejecutar(args));
     }
 
     public static int ejecutar(String[] args){
@@ -59,7 +59,7 @@ public class SubApProcFT {
 
         String delimitador = gestorConfiguracion.getValor("delimitador");
         String nombreArchivoBloqueo = gestorConfiguracion.getValor("nombreArchivoBloqueo");
-        String nombreArchivoInternas = gestorConfiguracion.getValor("nombreArhivoTransferenciasInternas");
+        String nombreArchivoInternas = gestorConfiguracion.getValor("nombreArchivoTransferenciasInternas");
         String nombreArchivoExternas = gestorConfiguracion.getValor("nombreArhivoTransferenciasExternas");
         String nombreArhivoSinSaldo = gestorConfiguracion.getValor("nombreArhivoTransferenciasSinSaldo");
 
@@ -119,7 +119,7 @@ public class SubApProcFT {
 
     private static void esperarFicheroTransferencias(Path rutaArchivoTransferencias, Path rutaArchivoBloqueo) throws InterruptedException {
         LOGGER.info("Esperando a que llegue el fichero de transferencias.");
-        while(Files.exists(rutaArchivoBloqueo) && Files.notExists(rutaArchivoTransferencias)){
+        while(Files.exists(rutaArchivoBloqueo) || Files.notExists(rutaArchivoTransferencias)){
             Thread.sleep(Constantes.ESPERA_GENERACION_ARCHIVO_TRANSFERENCIA);
         }
         LOGGER.info("Ya ha llegado el archivo de transferencias.");
