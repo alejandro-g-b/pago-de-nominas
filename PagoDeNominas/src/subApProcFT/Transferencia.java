@@ -1,6 +1,7 @@
 package subApProcFT;
 
 import java.io.IOException;
+import java.util.Locale;
 
 public class Transferencia {
     private int numeroCuenta;
@@ -20,11 +21,8 @@ public class Transferencia {
         return numeroCuenta / 100000000 == 1;  // Al dividir el numero de cuenta entre 100.000.000 solo queda el primer número.
     }
 
-    public int getNumeroCuenta(){
-        return this.numeroCuenta;
-    }
-
-    public double getImporte(){
-        return this.importe;
-    }
+   public String convertirTransferenciaLinea(String delimitador){
+        return numeroCuenta + delimitador + String.format(Locale.US,"%.2f", importe);
+        //Se formatea el importe a deducir para que aparezca siempre con dos decimales al escribir en fichero.
+   }
 }
