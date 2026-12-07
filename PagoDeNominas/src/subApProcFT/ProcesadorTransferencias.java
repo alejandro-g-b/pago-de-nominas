@@ -2,6 +2,8 @@ package subApProcFT;
 
 import utilidades.Constantes;
 
+import java.io.IOException;
+
 public class ProcesadorTransferencias implements Runnable {
 
     private final int numeroHilo;
@@ -13,7 +15,8 @@ public class ProcesadorTransferencias implements Runnable {
     private int internasProcesadas = 0;
     private int externasProcesadas = 0;
     private int sinSaldoProcesadas = 0;
-    private int sumaImporteProcesadas = 0;
+    private double sumaImporteProcesadas = 0;
+    private double sumaImportePagadas = 0;
 
     public ProcesadorTransferencias(int numero, GestorListaTransferencias gestor, CuentaEmpresa cuenta, GestorFicheros ficheros){
         this.numeroHilo = numero;
@@ -32,12 +35,56 @@ public class ProcesadorTransferencias implements Runnable {
                 }
 
                 double importeTransferencia = transferencia.getImporte();
+                transferenciasProcesadas++;
+                sumaImporteProcesadas += importeTransferencia;
 
-
+                if(cuentaEmpresa.realizarPago(importeTransferencia)){
+                    sumaImportePagadas +=importeTransferencia;
+                    if(transferencia.esInterna()){
+                        gestorFicheros.escribirInterna(transferencia);
+                        internasProcesadas++;
+                    } else {
+                        gestorFicheros.escribirExternas(transferencia);
+                        externasProcesadas++;
+                    }
+                } else {
+                    gestorFicheros.escribirSinSaldo(transferencia);
+                    sinSaldoProcesadas++;
+                }
 
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         }
+    }
+
+    public int getNumeroHilo() {
+        return numeroHilo;
+    }
+
+    public int getTransferenciasProcesadas() {
+        return transferenciasProcesadas;
+    }
+
+    public int getInternasProcesadas() {
+        return internasProcesadas;
+    }
+
+    public int getExternasProcesadas() {
+        return externasProcesadas;
+    }
+
+    public int getSinSaldoProcesadas() {
+        return sinSaldoProcesadas;
+    }
+
+    public double getSumaImporteProcesadas() {
+        return sumaImporteProcesadas;
+    }
+
+    public double getSumaImportePagadas() {
+        return sumaImportePagadas;
     }
 }

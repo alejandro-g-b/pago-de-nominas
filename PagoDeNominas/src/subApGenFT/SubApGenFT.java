@@ -43,15 +43,15 @@ public class SubApGenFT {
 
         if (ruta == null || nombre == null || numeroTransferencias == null) {
             System.err.println("Error: faltan parámetros.");
-            return CodigosSalida.PARAMETROS_ENTRADA_NO_VALIDOS;
+            return CodigosSalida.GEN_PARAMETROS_ENTRADA_NO_VALIDOS;
         }
         if (ruta.isBlank() || nombre.isBlank()) {
             System.err.println("Error: la ruta y el nombre no pueden estar vacíos.");
-            return CodigosSalida.PARAMETROS_ENTRADA_NO_VALIDOS;
+            return CodigosSalida.GEN_PARAMETROS_ENTRADA_NO_VALIDOS;
         }
         if (!numeroTransferencias.matches("^[1-9][0-9]*$")) { // Comprueba si la cadena contiene un solo número entero mayor que cero.
             System.err.println("Error: el número de transferencias debe ser un numero entero mayor que 0.");
-            return CodigosSalida.PARAMETROS_ENTRADA_NO_VALIDOS;
+            return CodigosSalida.GEN_PARAMETROS_ENTRADA_NO_VALIDOS;
         }
 
         GestorConfiguracion gestorConfiguracion;
@@ -59,7 +59,7 @@ public class SubApGenFT {
             gestorConfiguracion = new GestorConfiguracion();
         } catch (IOException e) {
             System.err.println("Error al cargar el archivo .properties");
-            return CodigosSalida.ERROR_ARCHIVO_CONFIGURACION;
+            return CodigosSalida.GEN_ERROR_ARCHIVO_CONFIGURACION;
         }
 
         try {
@@ -67,7 +67,7 @@ public class SubApGenFT {
 
             if (simularFallo()) {
                 System.err.println("El fichero de transferencias se h generado con errores.");
-                return CodigosSalida.CREACION_FICHERO_TRANSFERENCIAS_CON_ERRORES;
+                return CodigosSalida.GEN_CREACION_FICHERO_TRANSFERENCIAS_CON_ERRORES;
             }
 
             GeneradorFicheros generadorFicheros = new GeneradorFicheros(ruta, nombre, Integer.parseInt(numeroTransferencias), gestorConfiguracion);
@@ -76,7 +76,7 @@ public class SubApGenFT {
                 LOGGER.info("El fichero de transferencias ha sido creado con éxito.");
             } else {
                 System.err.println("El fichero de transferencias ya existía.");
-                return CodigosSalida.FICHERO_TRANSFERENCIAS_YA_CREADO;
+                return CodigosSalida.GEN_FICHERO_TRANSFERENCIAS_YA_CREADO;
             }
 
         } catch (InterruptedException e) {

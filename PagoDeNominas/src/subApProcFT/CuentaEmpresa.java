@@ -2,13 +2,13 @@ package subApProcFT;
 
 public class CuentaEmpresa {
 
-    private int saldoCuenta;
+    private double saldoCuenta;
 
-    public CuentaEmpresa(int saldoCuenta){
+    public CuentaEmpresa(double saldoCuenta){
         this.saldoCuenta = saldoCuenta;
     }
 
-    public synchronized boolean realizarPago(int sueldo){
+    public synchronized boolean realizarPago(double sueldo){
         if(this.saldoCuenta >= sueldo){
             this.saldoCuenta -= sueldo;
             return true;
@@ -16,7 +16,7 @@ public class CuentaEmpresa {
         return false;
     }
 
-    public synchronized int saldoCuenta(){
+    public synchronized double saldoCuenta(){
         return this.saldoCuenta;
     }
 }
