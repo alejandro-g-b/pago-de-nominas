@@ -59,7 +59,7 @@ public class SubApGenFT {
             gestorConfiguracion = new GestorConfiguracion();
         } catch (IOException e) {
             System.err.println("Error al cargar el archivo .properties");
-            return CodigosSalida.GEN_ERROR_ARCHIVO_CONFIGURACION;
+            return CodigosSalida.ERROR_ARCHIVO_CONFIGURACION;
         }
 
         try {
