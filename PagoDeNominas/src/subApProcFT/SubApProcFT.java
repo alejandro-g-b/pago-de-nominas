@@ -12,7 +12,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
 public class SubApProcFT {
@@ -82,10 +86,33 @@ public class SubApProcFT {
 
             CuentaEmpresa cuentaEmpresa = new CuentaEmpresa(saldoEmpesa);
             GestorListaTransferencias gestorListaTransferencias = new GestorListaTransferencias(listaTransferencias);
+            GestorFicheros gestorFicheros = new GestorFicheros(rutaDirectorio,nombreArchivoInternas,nombreArchivoExternas,nombreArhivoSinSaldo,delimitador);
 
+            List<ProcesadorTransferencias> listaProcesadores = new ArrayList<ProcesadorTransferencias>();
 
+            for(int i = 1; i <= Integer.parseInt(numeroHilos); i++){
+                listaProcesadores.add(new ProcesadorTransferencias(i,gestorListaTransferencias,cuentaEmpresa,gestorFicheros));
+            }
+
+            ExecutorService poolHilos = Executors.newFixedThreadPool(listaProcesadores.size());
+            for(ProcesadorTransferencias procesador : listaProcesadores){
+                poolHilos.execute(procesador);
+            }
+            poolHilos.shutdown(); // Se dejan de aceptar nuevas tareas y se terminan las ya enviadas.
+
+            if(poolHilos.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS)){
+                // Se espera a que todas las tareas se completen después de un .shutdown(). Como parametros se pasa el tiempo de espera y su unidad.
+                LOGGER.info("Procesado el fichero de transferencias.");
+                mostrarResultados(saldoEmpesa, cuentaEmpresa, listaProcesadores);
+                return CodigosSalida.CORRECTO;
+
+            } else {
+                return CodigosSalida.PROC_ERROR_PROCESAMIENTO_FICHERO;
+            }
 
         } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
@@ -113,4 +140,43 @@ public class SubApProcFT {
         return listaTransferencias;
     }
 
+    private static void mostrarResultados(double saldoEmpesa, CuentaEmpresa cuentaEmpresa, List<ProcesadorTransferencias> listaProcesadores) {
+        int transferenciasProcesadas = 0;
+        int transferenciasInternasProcesadas = 0;
+        int transferenciasExternasProcesadas = 0;
+        int transferenciasSinSaldoProcesadas = 0;
+        double importeTotalProcesado = 0;
+        double importeTotalPagado = 0;
+
+        for(ProcesadorTransferencias procesador : listaProcesadores){
+            transferenciasProcesadas += procesador.getTransferenciasProcesadas();
+            transferenciasInternasProcesadas += procesador.getInternasProcesadas();
+            transferenciasExternasProcesadas += procesador.getExternasProcesadas();
+            transferenciasSinSaldoProcesadas += procesador.getSinSaldoProcesadas();
+            importeTotalProcesado += procesador.getSumaImporteProcesadas();
+            importeTotalPagado += procesador.getSumaImportePagadas();
+        }
+
+        System.out.println("Resumen del procesamiento general:");
+        System.out.println(" Saldo inicial de la cuenta: " + String.format(Locale.US,"%.2f", saldoEmpesa));
+        System.out.println(" Número de transferencias procesadas: " + transferenciasProcesadas);
+        System.out.println(" Número de transferencias internas: " + transferenciasInternasProcesadas);
+        System.out.println(" Número de transferencias externas: " + transferenciasExternasProcesadas);
+        System.out.println(" Número de transferencias sin saldo: " + transferenciasSinSaldoProcesadas);
+        System.out.println(" Número de transferencias pagadas: " + (transferenciasInternasProcesadas + transferenciasExternasProcesadas));
+        System.out.println(" Importe total de las transferencias procesadas: " + String.format(Locale.US,"%.2f", importeTotalProcesado));
+        System.out.println(" Importe total de las transferencias pagadas: " + String.format(Locale.US,"%.2f", importeTotalPagado));
+        System.out.println(" Saldo final de la cuenta: " + String.format(Locale.US,"%.2f", cuentaEmpresa.getSaldoCuenta()));
+
+        for (ProcesadorTransferencias procesador : listaProcesadores) {
+            System.out.println("Resumen del procesamiento del procesador " + procesador.getNumeroHilo() + ":");
+            System.out.println(" Número de transferencias procesadas: " + procesador.getTransferenciasProcesadas());
+            System.out.println(" Número de transferencias internas: " + procesador.getInternasProcesadas());
+            System.out.println(" Número de transferencias externas: " + procesador.getExternasProcesadas());
+            System.out.println(" Número de transferencias sin saldo: " + procesador.getSinSaldoProcesadas());
+            System.out.println(" Número de transferencias pagadas: " + (procesador.getInternasProcesadas() + procesador.getExternasProcesadas()));
+            System.out.println(" Importe de las transferencias procesadas: " + String.format(Locale.US,"%.2f", procesador.getSumaImporteProcesadas()));
+            System.out.println(" Importe total de las transferencias pagadas: " + String.format(Locale.US,"%.2f", procesador.getSumaImportePagadas()));
+        }
+    }
 }

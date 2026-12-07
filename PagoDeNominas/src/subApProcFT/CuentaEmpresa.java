@@ -19,4 +19,8 @@ public class CuentaEmpresa {
     public synchronized double saldoCuenta(){
         return this.saldoCuenta;
     }
+
+    public double getSaldoCuenta() {
+        return saldoCuenta;
+    }
 }

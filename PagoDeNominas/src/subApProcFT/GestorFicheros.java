@@ -13,11 +13,10 @@ public class GestorFicheros {
     private final Path rutaArchivoSinSaldo;
     private final String delimitador;
 
-    public GestorFicheros(String ruta, String nombreInternas, String nombreExternas, String nombreSinSaldo, String delimitador) throws IOException {
-        Path rutaDirectorio = Path.of(ruta);
-        this.rutaArchivoInternas = rutaDirectorio.resolve(nombreInternas);
-        this.rutaArchivoExternas = rutaDirectorio.resolve(nombreExternas);
-        this.rutaArchivoSinSaldo = rutaDirectorio.resolve(nombreSinSaldo);
+    public GestorFicheros(Path ruta, String nombreInternas, String nombreExternas, String nombreSinSaldo, String delimitador) throws IOException {
+        this.rutaArchivoInternas = ruta.resolve(nombreInternas);
+        this.rutaArchivoExternas = ruta.resolve(nombreExternas);
+        this.rutaArchivoSinSaldo = ruta.resolve(nombreSinSaldo);
         this.delimitador = delimitador;
 
         //Se borran los archivos anteriores para no solapar las ejecuciones antiguas con las nuevas.
