@@ -134,7 +134,6 @@ public class ApPrinc {
             } else {
                System.out.println("El fichero de transferencias ya existe. No se va a crear uno nuevo.");
             }
-
             // Resultado de SubApProcFT
             mostrarSalidaSubProceso(procesoProc);
             int codigoSalida = procesoProc.waitFor();

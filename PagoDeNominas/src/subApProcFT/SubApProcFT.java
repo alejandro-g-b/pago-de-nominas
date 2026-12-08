@@ -192,10 +192,9 @@ public class SubApProcFT {
         try(BufferedReader lector = Files.newBufferedReader(rutaArchivo, StandardCharsets.UTF_8)){
             String linea;
             while((linea = lector.readLine()) != null){
-                if(linea.isEmpty()){  // Si hay una línea en blanco se salta a la siguiente.
-                    lector.readLine();
+                if(!linea.isBlank()){  // Si hay una línea en blanco no se crea la transferencia.
+                    listaTransferencias.add(Transferencia.crearTransferencia(linea,delimitador));
                 }
-                listaTransferencias.add(Transferencia.crearTransferencia(linea,delimitador));
             }
 
         } catch (IOException e) {

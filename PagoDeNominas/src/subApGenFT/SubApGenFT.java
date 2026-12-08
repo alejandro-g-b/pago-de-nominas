@@ -16,10 +16,10 @@ import java.util.logging.Logger;
       * Entrada: ruta del directorio, nombre del fichero y número de transferencias a generar.
       * Salida: código de salida del proceso:
       *     0 = fichero generado correctamente;
-      *     -1 = fichero creado con errores (simulado);
-      *     -2 = fichero de transferencias ya creado;
+      *     -1 = error al cargar el archivo de configuración (.properties);
+      *     -2 = fichero creado con errores (simulado);
       *     -3 = parámetros de entrada no válidos;
-      *     -4 = error al cargar el archivo de configuración transferencias.properties
+      *     -4 = generación del archivo interrumpida.
  */
 public class SubApGenFT {
 

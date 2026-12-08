@@ -58,7 +58,10 @@ public class GeneradorFicheros {
         }
 
         Files.createDirectories(rutaDirectorio); // Si la ruta indicada no existe se crea.
-        Files.createFile(rutaFicheroBloqueo); // Crear fichero de bloqueo.
+        if(!Files.exists(rutaFicheroBloqueo)){
+            Files.createFile(rutaFicheroBloqueo); // Crear fichero de bloqueo si no existe.
+        }
+
         System.out.println("Fichero de bloque creado");
 
         try(BufferedWriter escritor = Files.newBufferedWriter(rutaFicheroTransferencias, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)){
