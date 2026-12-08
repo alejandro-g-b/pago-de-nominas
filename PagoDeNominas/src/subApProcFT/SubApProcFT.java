@@ -9,6 +9,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -70,15 +71,34 @@ public class SubApProcFT {
         }
 
         Path rutaDirectorio, rutaFicheroTransferencias, rutaArchivoBloqueo;
-        rutaDirectorio = Path.of(ruta);
-        rutaFicheroTransferencias = rutaDirectorio.resolve(nombre);
-        rutaArchivoBloqueo = rutaDirectorio.resolve(nombreArchivoBloqueo);
+        try{
+            rutaDirectorio = Path.of(ruta);
+            rutaFicheroTransferencias = rutaDirectorio.resolve(nombre);
+            rutaArchivoBloqueo = rutaDirectorio.resolve(nombreArchivoBloqueo);
+        } catch(InvalidPathException e){
+            System.err.println("Error: la ruta del fichero no es válida");
+            return CodigosSalida.PROC_PARAMETROS_ENTRADA_NO_VALIDOS;
+        }
 
         try {
             esperarFicheroTransferencias(rutaFicheroTransferencias, rutaArchivoBloqueo);
 
-            List<Transferencia> listaTransferencias = leerFicheroTransferencias(rutaFicheroTransferencias, delimitador);
+            List<Transferencia> listaTransferencias;
+            try{
+                listaTransferencias = leerFicheroTransferencias(rutaFicheroTransferencias, delimitador);
+            } catch(IllegalArgumentException e){
+                System.err.println("Fichero de transferencias con formato no válido");
+                return CodigosSalida.PROC_FORMATO_FICHERO_ERRONEO;
+            }
+
+            if(listaTransferencias.isEmpty()){
+                System.err.println("El fichero de transferencias está vacío.");
+                return CodigosSalida.PROC_FORMATO_FICHERO_ERRONEO;
+            }
+
             LOGGER.info("Procesando el fichero de transferencias.");
+
+            // -----------------------------------
 
             double saldoAleatorio = ThreadLocalRandom.current().nextDouble(Constantes.SALDO_ALEATORIO_EMPRESA_MIN,
                     Constantes.SALDO_ALEATORIO_EMPRESA_MAX +1);
@@ -110,10 +130,10 @@ public class SubApProcFT {
                 return CodigosSalida.PROC_ERROR_PROCESAMIENTO_FICHERO;
             }
 
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        } catch (InterruptedException | IOException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Error: el procesamiento del fichero fue interrumpido");
+            return CodigosSalida.PROC_ERROR_PROCESAMIENTO_FICHERO;
         }
     }
 

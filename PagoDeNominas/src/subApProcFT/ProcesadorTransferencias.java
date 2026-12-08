@@ -53,7 +53,8 @@ public class ProcesadorTransferencias implements Runnable {
                 }
 
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("El subproceso fue interrumpido", e);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

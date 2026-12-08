@@ -66,7 +66,7 @@ public class SubApGenFT {
             esperarAleatorio();
 
             if (simularFallo()) {
-                System.err.println("El fichero de transferencias se h generado con errores.");
+                System.err.println("El fichero de transferencias se ha generado con errores.");
                 return CodigosSalida.GEN_CREACION_FICHERO_TRANSFERENCIAS_CON_ERRORES;
             }
 
@@ -80,7 +80,9 @@ public class SubApGenFT {
             }
 
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            Thread.currentThread().interrupt();
+            System.err.println("Error: la generación del archivo de transferencias fue interrumpida.");
+            return CodigosSalida.GEN_GENERACION_INTERRUMPIDA;
         }
         return CodigosSalida.CORRECTO;
     }

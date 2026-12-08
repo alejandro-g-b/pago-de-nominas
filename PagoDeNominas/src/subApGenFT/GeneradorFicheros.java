@@ -5,7 +5,6 @@ import utilidades.GestorConfiguracion;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.io.InterruptedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,6 +25,7 @@ public class GeneradorFicheros {
 
     private static final Logger LOGGER = Logger.getLogger(GeneradorFicheros.class.getName());
 
+    private final Path rutaDirectorio;
     private final Path rutaFicheroTransferencias;
     private final Path rutaFicheroBloqueo;
     private final int numeroTransferencias;
@@ -37,7 +37,7 @@ public class GeneradorFicheros {
      * Devuelve: nada.
      */
     public GeneradorFicheros(String ruta, String nombre, int numeroTrasnferencias, GestorConfiguracion gestorConfiguracion){
-        Path rutaDirectorio = Path.of(ruta);
+        this.rutaDirectorio = Path.of(ruta);
         this.rutaFicheroTransferencias = rutaDirectorio.resolve(nombre);
         this.rutaFicheroBloqueo = rutaDirectorio.resolve(gestorConfiguracion.getValor("nombreArchivoBloqueo"));
         this.numeroTransferencias = numeroTrasnferencias;
@@ -56,6 +56,7 @@ public class GeneradorFicheros {
             return false;
         }
 
+        Files.createDirectories(rutaDirectorio); // Si la ruta indicada no existe se crea.
         Files.createFile(rutaFicheroBloqueo); // Crear fichero de bloqueo.
         LOGGER.info("Fichero de bloque creado");
 
@@ -69,9 +70,10 @@ public class GeneradorFicheros {
             }
 
         } catch (IOException e) {
+            Files.deleteIfExists(rutaFicheroTransferencias); // Borrar el archivo incompleto si hay algún fallo.
         throw new IOException("No se ha podido crear el fichero con las trasnferencias");
         } finally {
-            Files.delete(rutaFicheroBloqueo);
+            Files.delete(rutaFicheroBloqueo); // Eliminar el archivo de bloqueo.
         }
 
         return true;
