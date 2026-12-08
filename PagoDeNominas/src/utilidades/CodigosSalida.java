@@ -14,4 +14,9 @@ public class CodigosSalida {
     // Codigos de salida para SubApProcFT.
     public static final int PROC_PARAMETROS_ENTRADA_NO_VALIDOS = 1;
     public static final int PROC_ERROR_PROCESAMIENTO_FICHERO = 2;
+
+    // Codigos de salida para ApPrinc.
+    public static final int PRINC_ERROR_CREAR_FICHERO = 3;
+    public static final int PRINC_ERROR_PROCESAMIENTO_FICHERO = 4;
+
 }
