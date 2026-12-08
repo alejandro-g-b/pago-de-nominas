@@ -66,7 +66,7 @@ public class SubApGenFT {
             esperarAleatorio();
 
             if (simularFallo()) {
-                System.err.println("El fichero de transferencias se ha generado con errores.");
+                System.err.println("El fichero de transferencias se ha generado con errores (fallo simulado).");
                 return CodigosSalida.GEN_CREACION_FICHERO_TRANSFERENCIAS_CON_ERRORES;
             }
 

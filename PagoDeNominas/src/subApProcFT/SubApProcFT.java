@@ -1,6 +1,5 @@
 package subApProcFT;
 
-import subApGenFT.SubApGenFT;
 import utilidades.CodigosSalida;
 import utilidades.Constantes;
 import utilidades.GestorConfiguracion;
@@ -174,7 +173,7 @@ public class SubApProcFT {
             importeTotalProcesado += procesador.getSumaImporteProcesadas();
             importeTotalPagado += procesador.getSumaImportePagadas();
         }
-
+        System.out.println("----------------------------------------------------------------");
         System.out.println("Resumen del procesamiento general:");
         System.out.println(" Saldo inicial de la cuenta: " + String.format(Locale.US,"%.2f", saldoEmpesa));
         System.out.println(" Número de transferencias procesadas: " + transferenciasProcesadas);
@@ -185,6 +184,7 @@ public class SubApProcFT {
         System.out.println(" Importe total de las transferencias procesadas: " + String.format(Locale.US,"%.2f", importeTotalProcesado));
         System.out.println(" Importe total de las transferencias pagadas: " + String.format(Locale.US,"%.2f", importeTotalPagado));
         System.out.println(" Saldo final de la cuenta: " + String.format(Locale.US,"%.2f", cuentaEmpresa.getSaldoCuenta()));
+        System.out.println("----------------------------------------------------------------");
 
         for (ProcesadorTransferencias procesador : listaProcesadores) {
             System.out.println("Resumen del procesamiento del procesador " + procesador.getNumeroHilo() + ":");
@@ -195,6 +195,7 @@ public class SubApProcFT {
             System.out.println(" Número de transferencias pagadas: " + (procesador.getInternasProcesadas() + procesador.getExternasProcesadas()));
             System.out.println(" Importe de las transferencias procesadas: " + String.format(Locale.US,"%.2f", procesador.getSumaImporteProcesadas()));
             System.out.println(" Importe total de las transferencias pagadas: " + String.format(Locale.US,"%.2f", procesador.getSumaImportePagadas()));
+            System.out.println("----------------------------------------------------------------");
         }
     }
 }
