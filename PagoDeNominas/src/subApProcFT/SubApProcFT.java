@@ -18,11 +18,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Logger;
 
 public class SubApProcFT {
 
-    private static final Logger LOGGER = Logger.getLogger(SubApGenFT.class.getName());
 
     public static void main(String[] args){
         System.exit(ejecutar(args));
@@ -96,7 +94,7 @@ public class SubApProcFT {
                 return CodigosSalida.PROC_FORMATO_FICHERO_ERRONEO;
             }
 
-            LOGGER.info("Procesando el fichero de transferencias.");
+            System.out.println("Procesando el fichero de transferencias.");
 
             // -----------------------------------
 
@@ -122,7 +120,7 @@ public class SubApProcFT {
 
             if(poolHilos.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS)){
                 // Se espera a que todas las tareas se completen después de un .shutdown(). Como parametros se pasa el tiempo de espera y su unidad.
-                LOGGER.info("Procesado el fichero de transferencias.");
+                System.out.println("Procesado el fichero de transferencias.");
                 mostrarResultados(saldoEmpesa, cuentaEmpresa, listaProcesadores);
                 return CodigosSalida.CORRECTO;
 
@@ -138,11 +136,11 @@ public class SubApProcFT {
     }
 
     private static void esperarFicheroTransferencias(Path rutaArchivoTransferencias, Path rutaArchivoBloqueo) throws InterruptedException {
-        LOGGER.info("Esperando a que llegue el fichero de transferencias.");
+        System.out.println("Esperando a que llegue el fichero de transferencias.");
         while(Files.exists(rutaArchivoBloqueo) || Files.notExists(rutaArchivoTransferencias)){
             Thread.sleep(Constantes.ESPERA_GENERACION_ARCHIVO_TRANSFERENCIA);
         }
-        LOGGER.info("Ya ha llegado el archivo de transferencias.");
+        System.out.println("Ya ha llegado el archivo de transferencias.");
     }
 
     private static List<Transferencia> leerFicheroTransferencias(Path rutaArchivo, String delimitador){

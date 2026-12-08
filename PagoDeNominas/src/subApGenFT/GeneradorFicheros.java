@@ -58,7 +58,7 @@ public class GeneradorFicheros {
 
         Files.createDirectories(rutaDirectorio); // Si la ruta indicada no existe se crea.
         Files.createFile(rutaFicheroBloqueo); // Crear fichero de bloqueo.
-        LOGGER.info("Fichero de bloque creado");
+        System.out.println("Fichero de bloque creado");
 
         try(BufferedWriter escritor = Files.newBufferedWriter(rutaFicheroTransferencias, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW)){
             // Files.newBufferedWriter() permite crear un archivo con codificación UTF_8 con la opción de apertura de archivo StandardOpenOption.CREATE_NEW, creando el archivo solo si no existe.
