@@ -4,6 +4,12 @@ import utilidades.Constantes;
 
 import java.io.IOException;
 
+/*
+     * Clase que gestiona la tarea que ejecuta cada hilo: se solicita una transferencia al gestor de una en una hasta que no queden, las procesa
+     * y realiza sus cálculos (número de transferencias internas, externas, sin saldo y totales procesadas y el importe total procesado y pagodo).
+     * Parámetros del constructor: número identificativo del hilo, y los gestores.
+     * Salidas: los contadores de este hilo (getters).
+ */
 public class ProcesadorTransferencias implements Runnable {
 
     private final int numeroHilo;
@@ -18,6 +24,11 @@ public class ProcesadorTransferencias implements Runnable {
     private double sumaImporteProcesadas = 0;
     private double sumaImportePagadas = 0;
 
+    /*
+        * Constructor de la clase.
+        * Parámetros: identificador del hilo, gestor de la lista de transferencias, cuenta de la empresa y gestor de los ficheros.
+        * Devuelve: nada.
+     */
     public ProcesadorTransferencias(int numero, GestorListaTransferencias gestor, CuentaEmpresa cuenta, GestorFicheros ficheros){
         this.numeroHilo = numero;
         this.gestorTransferencias = gestor;
@@ -25,13 +36,19 @@ public class ProcesadorTransferencias implements Runnable {
         this.gestorFicheros = ficheros;
     }
 
+    /*
+        * Método que gestiona el cuerpo del hilo: procesa transferencias a través del GestorListaTransferencias, simula las validaciones si es interna, la
+        * intenta pagar y la graba en su fichero correspondiente.
+        * Parámetros: ninguno.
+        * Devuelve: nada
+     */
     @Override
     public void run() {
         Transferencia transferencia;
         while((transferencia = gestorTransferencias.obtenerSiguiente()) != null){
             try{
                 if(transferencia.esInterna()){
-                    Thread.sleep(Constantes.ESPERA_TRANSFERENCIA_INTERNA);
+                    Thread.sleep(Constantes.ESPERA_TRANSFERENCIA_INTERNA); // Simula las validaciones internas del banco.
                 }
 
                 double importeTransferencia = transferencia.getImporte();
@@ -61,6 +78,9 @@ public class ProcesadorTransferencias implements Runnable {
         }
     }
 
+    /*
+         * Getters de los las cuentas realizadas por el hilo.
+     */
     public int getNumeroHilo() {
         return numeroHilo;
     }

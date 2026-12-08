@@ -23,8 +23,11 @@ import java.util.logging.Logger;
  */
 public class SubApGenFT {
 
-    private static final Logger LOGGER = Logger.getLogger(SubApGenFT.class.getName());
-
+    /*
+     * Método main.
+     * Parámetros: los argumentos de entrada (String[] args), aunque los parametros se recogerán del flujo de entrada.
+     * Devuelve: muestra por pantalla el código de salida correspondiente.
+     */
     public static void main(String[] args) throws IOException {
         System.exit(ejecutar());
     }
@@ -36,6 +39,7 @@ public class SubApGenFT {
      */
     private static int ejecutar() throws IOException {
 
+        // Se leen los parámetros del flujo de entrada.
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
         String ruta = entrada.readLine();
         String nombre = entrada.readLine();
@@ -54,6 +58,7 @@ public class SubApGenFT {
             return CodigosSalida.GEN_PARAMETROS_ENTRADA_NO_VALIDOS;
         }
 
+        // Se carga el archivo de configuración (.properties).
         GestorConfiguracion gestorConfiguracion;
         try {
             gestorConfiguracion = new GestorConfiguracion();
@@ -63,13 +68,17 @@ public class SubApGenFT {
         }
 
         try {
+
+            // Se espera un tiempo aleatorio entre 1 y 5 segundos.
             esperarAleatorio();
 
+            // Se simula el fallo de creación del archivo de transferencias con errores.
             if (simularFallo()) {
                 System.err.println("El fichero de transferencias se ha generado con errores (fallo simulado).");
                 return CodigosSalida.GEN_CREACION_FICHERO_TRANSFERENCIAS_CON_ERRORES;
             }
 
+            // Se crea el archivo de transferencias.
             GeneradorFicheros generadorFicheros = new GeneradorFicheros(ruta, nombre, Integer.parseInt(numeroTransferencias), gestorConfiguracion);
 
             if(generadorFicheros.generarArchivoTransferencias()){

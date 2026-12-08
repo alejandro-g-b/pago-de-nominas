@@ -1,5 +1,10 @@
 package utilidades;
 
+/*
+     * Clase que guarda los códigos de salida utilizados por los programas.
+     * Parámetros: ninguno.
+     * Devuelve: nada.
+ */
 public class CodigosSalida {
 
     // Comunes.

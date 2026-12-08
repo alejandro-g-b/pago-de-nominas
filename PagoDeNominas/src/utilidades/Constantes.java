@@ -1,5 +1,10 @@
 package utilidades;
 
+/*
+     * Clase que almacena los valores constantes de la aplicación.
+     * Parámetros: ninguno.
+     * Devuelve: nada.
+ */
 public class Constantes {
 
     // Constantes para subApGenFT

@@ -19,7 +19,7 @@ import java.util.logging.Logger;
  * bloqueo mientras se escribe.
  * Parámetros del constructor: ruta del directorio, nombre del fichero, número de transferencias a generar y la configuración
  * (delimitador y nombre del fichero de bloqueo).
- * Salidas: ninguna (a parte de la creación del fichero).
+ * Salidas: ninguna (aparte de la creación del fichero).
  */
 public class GeneradorFicheros {
 
@@ -52,6 +52,7 @@ public class GeneradorFicheros {
      */
     public boolean generarArchivoTransferencias() throws IOException {
 
+        // Si ya existe un fichero de transferencias no se crea uno nuevo.
         if(Files.exists(rutaFicheroTransferencias)){
             return false;
         }
@@ -89,7 +90,7 @@ public class GeneradorFicheros {
         StringBuilder linea = new StringBuilder();
 
         linea.append(ThreadLocalRandom.current().nextInt(Constantes.PRIMER_NUMERO_TRANSFERENCIA_MIN,Constantes.PRIMER_NUMERO_TRANSFERENCIA_MAX+1));
-        // ThreadLocalRandom.current().nextInt() permite generar un numero aleatorio aislado al hilo actual.
+        // ThreadLocalRandom.current().nextInt() permite generar un número aleatorio aislado al hilo actual.
         linea.append(ThreadLocalRandom.current().nextInt(10000000,99999999+1));
         linea.append(delimitador);
 
