@@ -13,9 +13,8 @@ public class CodigosSalida {
 
     // Codigos de salida para SubApGenFT.
     public static final int GEN_CREACION_FICHERO_TRANSFERENCIAS_CON_ERRORES = -2;
-    public static final int GEN_FICHERO_TRANSFERENCIAS_YA_CREADO = -3;
-    public static final int GEN_PARAMETROS_ENTRADA_NO_VALIDOS = -4;
-    public static final int GEN_GENERACION_INTERRUMPIDA = -5;
+    public static final int GEN_PARAMETROS_ENTRADA_NO_VALIDOS = -3;
+    public static final int GEN_GENERACION_INTERRUMPIDA = -4;
 
     // Codigos de salida para SubApProcFT.
     public static final int PROC_PARAMETROS_ENTRADA_NO_VALIDOS = 1;

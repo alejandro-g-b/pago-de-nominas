@@ -102,8 +102,6 @@ public class ApPrinc {
             throw new RuntimeException(e);
         }
 
-
-
         Process procesoProc = null;
         Process procesoGen = null;
 
@@ -133,9 +131,8 @@ public class ApPrinc {
                     System.err.println("Error al crear el fichero de transferencias. Código salida sub-proceso: " + codigoSalidaGen);
                     return CodigosSalida.PRINC_ERROR_CREAR_FICHERO;
                 }
-                System.out.println("El fichero de transferencias se ha creado correctamente.");
             } else {
-                System.out.println("El fichero de transferencias ya existe. No se va a crear uno nuevo.");
+               System.out.println("El fichero de transferencias ya existe. No se va a crear uno nuevo.");
             }
 
             // Resultado de SubApProcFT

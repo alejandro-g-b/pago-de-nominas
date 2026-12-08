@@ -82,10 +82,7 @@ public class SubApGenFT {
             GeneradorFicheros generadorFicheros = new GeneradorFicheros(ruta, nombre, Integer.parseInt(numeroTransferencias), gestorConfiguracion);
 
             if(generadorFicheros.generarArchivoTransferencias()){
-                System.out.println("El fichero de transferencias ha sido creado con éxito.");
-            } else {
-                System.err.println("El fichero de transferencias ya existía.");
-                return CodigosSalida.GEN_FICHERO_TRANSFERENCIAS_YA_CREADO;
+                System.out.println("El fichero de transferencias se ha creado correctamente.");
             }
 
         } catch (InterruptedException e) {
