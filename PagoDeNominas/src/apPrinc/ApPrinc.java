@@ -3,7 +3,6 @@ package apPrinc;
 import subApGenFT.SubApGenFT;
 import subApProcFT.SubApProcFT;
 import utilidades.CodigosSalida;
-import utilidades.Constantes;
 import utilidades.GestorConfiguracion;
 
 import java.io.*;
