@@ -28,7 +28,7 @@ public class Transferencia {
     public static Transferencia crearTransferencia(String lineaFichero, String delimitador){
         String[] subCadenas = lineaFichero.split(delimitador);
 
-        if(subCadenas.length != 2 || !(subCadenas[0].matches("^[12][0-9]{8}$") || Double.parseDouble(subCadenas[1]) <= 0)){
+        if(subCadenas.length != 2 || !(subCadenas[0].matches("^[12][0-9]{8}$")) || Double.parseDouble(subCadenas[1]) <= 0){
             throw new IllegalArgumentException("Transferencia con formato erroneo.");
         }
 
