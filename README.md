@@ -1,27 +1,17 @@
-Repositorio de Alejandro García Beato para práctica "Pago de nóminas" DA2D1A. 
+Autor: **Alejandro García Beato**
 
 
 # Pago de nóminas
 
 ## Introducción
 
-Se quiere simular el pago de nóminas a los empleados de una empresa realizado por una entidad bancaria.
+Práctica que simula la recepción, validación y procesamiento de transferencias de nómina de una empresa a través de su entidad bancaria (inspirada en ficheros estandarizados tipo cuaderno 34), distinguiendo entre transferencias internas (mismo banco) y externas (otro banco), descontando saldo de la cuenta de la empresa y registrando las transferencias procesadas.
 
-Los bancos tienen ficheros con un formato estandarizado, llamado cuaderno 34, con los que pueden ordenar múltiples transferencias. Por tanto, una empresa que quiera pagar la nómina a sus empleados enviará un fichero de este estilo a su banco, el cual, cuando lo reciba, lo procesará y realizará las transferencias.
-
-Para cada transferencia de una nómina a un empleado que se vaya a realizar, se pueden dar dos casos, en función de en qué banco se encuentra la cuenta del empleado al que se va a transferir:
-
-- Transferencia interna: la cuenta de destino de la transferencia está en el mismo banco que la cuenta de origen.
-- Transferencia externa: la cuenta de destino de la transferencia está en un banco diferente al de la cuenta de origen.
-
-En ambos casos, al hacer la transferencia el banco debe restar el importe de la transferencia de la cuenta de la empresa.
-
-- En el caso de las transferencias internas, tras algunas validaciones, se abonará el dinero a la cuenta del empleado.
-- En el caso de las transferencias externas, además de restar el importe del saldo de la cuenta de la empresa, se debe escribir un fichero en un formato predefinido que luego se intercambiará con los bancos de destino del dinero.
+En esta práctica se usará programación multiproceso (lanzar programas, pasar argumentos y flujos de entrada/salida, leer códigos de salida y detener procesos si fallan) y concurrencia con hilos (Runnable y pool de ExecutorService), junto con manejo de ficheros (incluidos archivos de bloqueo), propiedades (.properties) y constantes.
 
 ## Requisitos funcionales
 
-Se han de desarrollar tres aplicaciones que colaboran entre sí. Una aplicación puede estar compuesta de una o más clases.
+Se desarrollarán tres aplicaciones que colaboran entre sí.
 
 - Una aplicación principal que invocará a las otras dos secundarias.
 
@@ -73,7 +63,7 @@ Mientras se está creando el fichero de transferencias, se debe generar un archi
 
 - Si no existe un fichero de transferencias, la SubApProcFT tiene que esperar indefinidamente.
 - La SubApGenFT, justo antes de empezar a crear el fichero de transferencias, crea un fichero de bloqueo. A continuación, crea (rellena con transferencias) el fichero de transferencias y, por último, elimina el fichero de bloqueo.
-- La SubApProcFT solo puede empezar a trabajar si existe el fichero de transferencias, pero ya no el de bloqueo.
+- La SubApProcFT solo puede empezar a trabajar si existe el fichero de transferencias y no existe el archivo de bloqueo.
 - Si la SubApGenFT falla, la ApPrinc tiene que detener ("matar") a la SubApProcFT.
 
 ### Sub-Aplicación de Procesamiento del fichero de transferencias (SubApProcFT)
@@ -177,12 +167,8 @@ Debe hacer lo siguiente:
    - transferencias_sin_saldo.txt
    - transferencias.bloqueo
    El carácter delimitador, ; por defecto, también se debe poder cargar desde el archivo de propiedades.
-2. Cada uno de los programas tendrá una serie de posibles salidas, que significarán distintas cosas. Se debe documentar estas salidas.
-   Ejemplo en ApPrinc:
-   - 0: terminó correctamente.
-   - -1: falló el proceso de procesamiento del fichero de transferencias.
-   - -2: falló el proceso de generación del fichero de transferencias.
-3. La aplicación tiene que manejar correctamente el paso de cadenas que puedan contener caracteres no del alfabeto anglosajón, como letras con tilde (á, é...), letras con diéresis (ü), de un programa a otro. Esto no suele dar problemas en Linux, pero sí en Windows. Se recomienda el uso de una codificación de caracteres compatible (UTF-8).
+2. Cada uno de los programas tendrá una serie de posibles salidas, que explicarán distintos escenarios.
+3. Los valores constantes se guardarán en una clase aparte.
 
 ## Línea temporal en una ejecución correcta
 
@@ -202,16 +188,4 @@ Debe hacer lo siguiente:
    - transferencias_sin_saldo.txt
 7. La SubApProcFT devuelve a la ApPrinc la información que necesita para generar el informe y termina. También se podría imprimir directamente en la SubApProcFT.
 8. La ApPrinc imprime el informe final (si no se ha hecho en la SubApProcFT) y terminar.
-
-## Requisitos en la programación
-
-1. Toda clase irá dentro de algún paquete. Puede haber, eso sí, paquetes anidados.
-2. Los valores constantes (ej. private static final DELIMITADOR = ";";) se guardarán en uno o más archivos externos (Constantes.java).
-3. Se introducirán comentarios en el código, ya sean de bloque, ya sean de línea:
-   - Al principio de cada clase, justo antes de la declaración de la clase, se escribirá un comentario de bloque que describa qué hace la clase, los parámetros que recibe y las salidas que produce.
-   - Antes de todo método, explicando qué hace, qué parámetros recibe y qué devuelve.
-   - Junto a cada línea o líneas de código que puedan resultar confusas.
-4. Todas las clases que contengan código que se quiera ejecutar concurrentemente deben implementar la interfaz Runnable.
-5. Se utilizará ExecutorService para crear un pool de hilos.
-6. No se permite utilizar clases, interfaces o métodos de gestión de concurrencia que no se hayan manejado regularmente en clase (véase el Anexo I). Algunas de las clases que no se pueden usar en esta práctica son AtomicInteger, BlockingQueue, ConcurrentHashMap, Semaphore, Lock, ReentrantLock, ReentrantReadWriteLock, Condition, etc.
 
